@@ -315,7 +315,11 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 .r-text { margin: 0; font-size: 15.5px; line-height: 1.65; color: #333; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .r-card.open .r-text { -webkit-line-clamp: unset; display: block; }
 .r-more { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--gold-deep); font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.r-more[hidden] { display: none; }
+.r-more[hidden] { display: inline-block; visibility: hidden; }
+/* equal-height collapsed cards: reserve 6 text lines + Read more row */
+.r-card:not(.open) .r-text { height: calc(1.65em * 6); }
+.r-who > div { min-width: 0; }
+.r-who b, .r-who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- Intro ---------- */
 .intro { padding: clamp(80px, 10vw, 140px) 0; overflow: hidden; }
@@ -711,3 +715,6 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 @media (max-width: 680px) {
   .btn { letter-spacing: .1em; padding-left: 20px; padding-right: 20px; }
 }
+
+/* script accents sit in front of photos */
+.intro-visual .script, .candidate-visual .script { z-index: 3; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
