@@ -737,3 +737,13 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
   .site-header .icon-btn { background: rgba(20, 20, 22, .55); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(216, 194, 106, .45); }
   .logo img { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .6)); }
 }
+
+/* mobile: "at a glance" photo on top, grid below (no overlap with the model) */
+@media (max-width: 1024px) {
+  .glance { display: block; min-height: 0; background: var(--charcoal-deep); }
+  .glance-bg { position: relative; inset: auto; height: clamp(340px, 75vw, 560px); translate: none !important; }
+  .glance-bg img { object-position: 80% 30%; }
+  .glance::after { background: linear-gradient(180deg, rgba(20, 20, 22, .15) 0, rgba(20, 20, 22, 0) 30%, rgba(27, 27, 29, 0) calc(clamp(340px, 75vw, 560px) - 170px), var(--charcoal-deep) clamp(340px, 75vw, 560px)); }
+  .glance .wrap { margin-top: -80px; padding-top: 0; padding-bottom: 70px; }
+  .glance-grid { margin-top: 28px; }
+}
