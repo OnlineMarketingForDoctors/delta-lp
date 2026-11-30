@@ -754,3 +754,8 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 @media (max-width: 1024px) {
   .faq-aside img { aspect-ratio: 4 / 3; object-position: 50% 10%; }
 }
+
+/* longer headline: balanced lines, no orphan word */
+.hero-copy { max-width: 720px; }
+.hero h1 { text-wrap: balance; font-size: clamp(32px, 3.6vw, 54px); }
+.hero-sub { max-width: 52ch; }
