@@ -241,15 +241,38 @@
         }
         $$(':scope > .reveal', t).forEach(function (img, k) {
           img.style.transitionDelay = (k * 180) + 'ms';
-          img.classList.add('in');
+          // reveal only once the pixels are ready, so the wipe never shows an empty frame
+          var show = function () { img.classList.add('in'); };
+          if (img.complete && img.naturalWidth) show();
+          else {
+            img.loading = 'eager';
+            img.addEventListener('load', show, { once: true });
+            img.addEventListener('error', show, { once: true });
+          }
         });
         ro.unobserve(t);
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: .05 });
+
+    // Clipped images never trigger native lazy-loading, so fetch them well before they scroll in.
+    var pre = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        $$(':scope > .reveal', en.target).forEach(function (img) {
+          img.loading = 'eager';
+          if (img.decode) img.decode().catch(function () {});
+        });
+        pre.unobserve(en.target);
+      });
+    }, { rootMargin: '900px 0px 900px 0px' });
+
     var watched = [];
     revealEls.forEach(function (el) {
       var t = el.classList.contains('reveal') ? el.parentElement : el;
-      if (watched.indexOf(t) === -1) { watched.push(t); ro.observe(t); }
+      if (watched.indexOf(t) === -1) {
+        watched.push(t); ro.observe(t);
+        if (el.classList.contains('reveal')) pre.observe(t);
+      }
     });
   }
 
