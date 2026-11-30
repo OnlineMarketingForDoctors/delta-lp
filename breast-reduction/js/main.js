@@ -50,6 +50,16 @@
     return { set: function (v) { range.value = v; set(v); } };
   }
 
+  /* ---------- Hero video ---------- */
+  var heroVideo = $('#heroVideo');
+  if (heroVideo) {
+    if (reduce) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
+    else {
+      var p = heroVideo.play();
+      if (p && p.catch) p.catch(function () { /* autoplay blocked: poster stays */ });
+    }
+  }
+
   /* ---------- Hero mini before/after ---------- */
   var heroPairs = ['p1-1-21', 'p2-1-13', 'p3-1-14'];
   var heroCmpEl = $('.hero-ba .cmp');

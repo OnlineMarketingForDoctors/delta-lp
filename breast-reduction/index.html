@@ -12,8 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Marcellus&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-width: 1025px)">
-<link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width: 1024px)">
+<link rel="preload" as="image" href="img/hero-poster.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -89,10 +88,10 @@
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-media">
-    <picture>
-      <source media="(max-width: 1024px)" srcset="img/hero-mobile.webp">
-      <img src="img/hero.webp" width="2200" height="1228" alt="A relaxed, confident woman in a silk camisole against dark marble" fetchpriority="high">
-    </picture>
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp" aria-hidden="true">
+      <source src="video/hero.webm" type="video/webm">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="wrap hero-content">
     <div class="hero-copy">
