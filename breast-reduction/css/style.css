@@ -476,7 +476,6 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
   border: 1px solid rgba(255, 255, 255, .12); border-radius: 4px; box-shadow: var(--shadow-lg);
   transition: transform .35s var(--ease), border-color .35s;
 }
-.why-card:nth-child(3n+2) { transform: translateY(40px); }
 .why-card:hover { border-color: rgba(216, 194, 106, .6); }
 .why-card svg { width: 38px; height: 38px; color: var(--gold); margin-bottom: 18px; }
 .why-card h3 { font-size: 21px; letter-spacing: .03em; margin-bottom: 10px; }
@@ -609,7 +608,6 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 .reveal.in { clip-path: inset(0 0 0 0); }
 .rise { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .rise.in { opacity: 1; transform: none; }
-.why-card.rise.in:nth-child(3n+2) { transform: translateY(40px); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
@@ -649,7 +647,6 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
   .how-col.l .how-step::after, .how-col.r .how-step::after { display: none; }
   .techniques { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr 1fr; }
-  .why-card:nth-child(3n+2), .why-card.rise.in:nth-child(3n+2) { transform: none; }
   .faq-aside { position: static; }
   .faq-aside img { aspect-ratio: 16 / 10; }
   .booking .wrap { grid-template-columns: 1fr; }
