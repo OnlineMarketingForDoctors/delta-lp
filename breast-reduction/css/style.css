@@ -718,3 +718,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
 
 /* script accents sit in front of photos */
 .intro-visual .script, .candidate-visual .script { z-index: 3; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+
+/* journey: equal-height step cards */
+.j-step { display: flex; flex-direction: column; }
+.j-body { flex: 1 1 auto; }
