@@ -747,3 +747,10 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-he
   .glance .wrap { margin-top: -80px; padding-top: 0; padding-bottom: 70px; }
   .glance-grid { margin-top: 28px; }
 }
+
+/* keep faces in frame when portrait photos are cropped */
+.faq-aside img { object-position: 50% 12%; }
+.benefits-visual .sat, .intro-visual .main, .j-step img { object-position: 50% 20%; }
+@media (max-width: 1024px) {
+  .faq-aside img { aspect-ratio: 4 / 3; object-position: 50% 10%; }
+}
