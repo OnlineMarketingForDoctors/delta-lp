@@ -1,7 +1,4 @@
 {
-  "redirects": [
-    { "source": "/", "destination": "/breast-reduction/", "permanent": false }
-  ],
   "headers": [
     {
       "source": "/(.*)",
