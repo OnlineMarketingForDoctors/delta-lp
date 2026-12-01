@@ -296,40 +296,7 @@
     para();
   }
 
-  /* ---------- Booking form (not connected yet) ---------- */
-  var form = $('#bookForm');
-  var rules = {
-    first_name: function (v) { return v.trim() ? '' : 'Enter your first name'; },
-    last_name: function (v) { return v.trim() ? '' : 'Enter your last name'; },
-    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email address, like name@example.com'; },
-    phone: function (v) { return v.replace(/\D/g, '').length >= 10 ? '' : 'Enter a phone number with at least 10 digits'; },
-    source: function (v) { return v ? '' : 'Choose how you heard about us'; }
-  };
-  function validate(el) {
-    var rule = rules[el.name];
-    if (!rule) return true;
-    var msg = rule(el.value);
-    var f = el.closest('.field');
-    f.classList.toggle('invalid', !!msg);
-    $('.err', f).textContent = msg;
-    el.setAttribute('aria-invalid', !!msg);
-    return !msg;
-  }
-  $$('input, select', form).forEach(function (el) {
-    el.addEventListener('blur', function () { if (el.value) validate(el); });
-    el.addEventListener('input', function () { if (el.closest('.field').classList.contains('invalid')) validate(el); });
-  });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var first = null;
-    $$('input, select', form).forEach(function (el) { if (!validate(el) && !first) first = el; });
-    if (first) { first.focus(); return; }
-    // Form is not connected to a CRM yet. Hook submission up here.
-    form.hidden = true;
-    var ok = $('#formSuccess');
-    ok.classList.add('show');
-    ok.focus();
-  });
+  /* Booking form: Zoho CRM web form, handled by its own inline script in index.html. */
 
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
